@@ -106,6 +106,14 @@ function repair_point() {
 }
 
 function repair_gang() {
+    if (+ $('input[name="裏ドラあり"]:checked').val()) {
+        $('input[name="裏ドラ開示"]').prop('disabled', false);
+    }
+    else {
+        $('input[name="裏ドラ開示"]').prop('disabled', true)
+            .prop('checked', false);
+    }
+
     if (+ $('input[name="裏ドラあり"]:checked').val()
         && + $('input[name="カンドラあり"]:checked').val())
     {
