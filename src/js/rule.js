@@ -114,6 +114,12 @@ function repair_gang() {
             .prop('checked', false);
     }
 
+    if (+$('input[name="特殊王牌"]:checked').val()) {
+        $('input[name="カンドラあり"]').prop('disabled', true).val([0]);
+    } else {
+        $('input[name="カンドラあり"]').prop('disabled', false);
+    }
+
     if (+ $('input[name="裏ドラあり"]:checked').val()
         && + $('input[name="カンドラあり"]:checked').val())
     {
@@ -175,6 +181,7 @@ $(function(){
         if (isNaN(n) || n < 0 || 4 < n) $(this).val(0);
     });
     $('input[name="裏ドラあり"]').on('change', repair_gang);
+    $('input[name="特殊王牌"]').on('change', repair_gang);
     $('input[name="カンドラあり"]').on('change', repair_gang);
     $('input[name="役満の複合あり"]').on('change', repair_damanguan);
 
