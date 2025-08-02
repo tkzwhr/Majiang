@@ -44,6 +44,7 @@ function set_form(rule) {
     }
 
     repair_point();
+    repair_yifa();
     repair_gang();
     repair_damanguan();
 
@@ -103,6 +104,16 @@ function repair_point() {
         $('input[name="順位点"]').eq(i).val(round_point(p, round))
     }
     $('input[name="順位点"]').eq(0).val(round_point(-sum, round))
+}
+
+function repair_yifa() {
+    if (+ $('input[name="一発あり"]:checked').val()) {
+        $('input[name="一発ロンのみ"]').prop('disabled', false);
+    }
+    else {
+        $('input[name="一発ロンのみ"]').prop('disabled', true)
+            .prop('checked', false);
+    }
 }
 
 function repair_gang() {
@@ -180,6 +191,7 @@ $(function(){
         let n = $(this).val();
         if (isNaN(n) || n < 0 || 4 < n) $(this).val(0);
     });
+    $('input[name="一発あり"]').on('change', repair_yifa);
     $('input[name="裏ドラあり"]').on('change', repair_gang);
     $('input[name="特殊王牌"]').on('change', repair_gang);
     $('input[name="カンドラあり"]').on('change', repair_gang);
